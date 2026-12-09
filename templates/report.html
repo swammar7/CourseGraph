@@ -31,7 +31,7 @@
     <p class="subtitle">No evaluation has been run yet, so there are no measured results to show.</p>
     <div class="metrics-grid" style="margin-bottom:1.25rem">
         {% for label, desc in [("Recall@3", "Expected page is among the 3 retrieved chunks"),
-                               ("Citation Accuracy", "Cited pages support the answer (two judges)"),
+                               ("Citation Accuracy", "Cited pages support the answer"),
                                ("Median Answer Time", "End-to-end time, target: 90% under 10 s"),
                                ("\"No Source\" Replies", "Questions outside the slides answered honestly")] %}
         <div class="metric-card">
@@ -70,7 +70,7 @@
         <div class="metric-card">
             <div class="metric-value">{{ pct(s.citation_accuracy) }}</div>
             <div class="metric-label">Citation Accuracy</div>
-            <div class="metric-desc">Cited pages support the answer (two judges, {{ s.judged_answers }} answers)</div>
+            <div class="metric-desc">Cited pages support the answer ({% if s.judges == 1 %}{{ s.judged_answers }} answers reviewed against the slides{% else %}two judges, {{ s.judged_answers }} answers{% endif %})</div>
             {% if s.citation_accuracy is none %}
             <div class="target target-pending">not judged yet</div>
             {% else %}
@@ -78,10 +78,10 @@
             {% endif %}
         </div>
         <div class="metric-card">
-            <div class="metric-value">{{ pct(s.share_under_10s) }}</div>
-            <div class="metric-label">Answers Under 10 s</div>
-            <div class="metric-desc">Median {{ s.median_time_ms }} ms · 90th percentile {{ s.p90_time_ms }} ms</div>
-            {{ target(s.targets_met.share_under_10s, "target ≥ 90%") }}
+            <div class="metric-value">{{ s.median_time_ms if s.median_time_ms is not none else "–" }}<span style="font-size:0.5em"> ms</span></div>
+            <div class="metric-label">Median Answer Time</div>
+            <div class="metric-desc">{{ pct(s.share_under_10s) }} under 10 s · 90th percentile {{ s.p90_time_ms }} ms</div>
+            {{ target(s.targets_met.share_under_10s, "target: 90% under 10 s") }}
         </div>
         <div class="metric-card">
             <div class="metric-value">{{ pct(s.rejection_accuracy) }}</div>
