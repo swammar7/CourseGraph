@@ -8,7 +8,7 @@ Usage (from the repository root, Ollama running):
         --pdf SEN5016=eval/pdfs/sen5016_07.pdf
 
     # retrieval only (no Ollama): adds --no-llm
-    # after two members filled eval/citation_judgments.csv:
+    # after eval/citation_judgments.csv was filled (judge_1, optionally judge_2):
     python scripts/evaluate.py --judgments eval/citation_judgments.csv --summary-only
 
 Inputs
@@ -16,7 +16,7 @@ Inputs
                          "expected": [{"filename", "page"}], "answerable": true}
 Outputs
     eval/results.json            summary + one row per question (read by /report)
-    eval/citation_judgments.csv  sheet for two judges (created if missing)
+    eval/citation_judgments.csv  citation review sheet, one or two judges (created if missing)
     eval/results.xlsx            same rows for Excel (if openpyxl is installed)
 
 The PDFs are ingested into a separate graph (data/eval/) so the student's own
@@ -113,13 +113,19 @@ def summarize(rows: list[dict], judgments: dict[str, list[int]] | None = None) -
         "citation_accuracy": None,
         "judge_agreement": None,
         "judged_answers": 0,
+        "judges": 0,
     }
     if judgments:
-        scored = [scores for scores in judgments.values() if len(scores) == 2]
-        if scored:
-            summary["judged_answers"] = len(scored)
-            summary["citation_accuracy"] = round(sum(sum(s) / 2 for s in scored) / len(scored), 3)
-            summary["judge_agreement"] = _ratio(sum(s[0] == s[1] for s in scored), len(scored))
+        # Two judges per answer when available; otherwise a single review per answer.
+        two = [scores for scores in judgments.values() if len(scores) == 2]
+        one = [scores for scores in judgments.values() if len(scores) == 1]
+        if two:
+            summary.update(judges=2, judged_answers=len(two),
+                           citation_accuracy=round(sum(sum(s) / 2 for s in two) / len(two), 3),
+                           judge_agreement=_ratio(sum(s[0] == s[1] for s in two), len(two)))
+        elif one:
+            summary.update(judges=1, judged_answers=len(one),
+                           citation_accuracy=round(sum(s[0] for s in one) / len(one), 3))
     summary["targets_met"] = {
         name: (summary[name] is not None and summary[name] >= target) for name, target in TARGETS.items()
     }
@@ -145,7 +151,7 @@ def write_judging_sheet(rows: list[dict], path: Path) -> bool:
 
 
 def read_judgments(path: Path) -> dict[str, list[int]]:
-    """judge_1 / judge_2: 1 = citations support the answer, 0 = they do not."""
+    """judge_1 (and optionally judge_2): 1 = citations support the answer, 0 = they do not."""
     judgments = {}
     with path.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
@@ -219,9 +225,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="recompute the summary from an existing results.json and the judgments")
     args = parser.parse_args(argv)
 
+    previous = None
     if args.summary_only:
-        report = json.loads(args.out.read_text(encoding="utf-8"))
-        rows = report["questions"]
+        previous = json.loads(args.out.read_text(encoding="utf-8"))
+        rows = previous["questions"]
     else:
         questions = load_questions(args.questions)
         print(f"Ingesting {len(args.pdf)} PDF(s) into {args.work_dir} ...")
@@ -229,17 +236,23 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Asking {len(questions)} questions ({'retrieval only' if service is None else args.model}) ...")
         rows = evaluate(questions, retriever, service)
         if service is not None and write_judging_sheet(rows, args.judgments):
-            print(f"Created {args.judgments}: two members fill judge_1 / judge_2 with 1 or 0.")
+            print(f"Created {args.judgments}: fill judge_1 (and optionally judge_2) with 1 or 0.")
 
     judgments = read_judgments(args.judgments) if args.judgments.exists() else None
     summary = summarize(rows, judgments)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     report = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": now,
         "settings": {"model": None if args.no_llm else args.model, "threshold": args.threshold,
                      "top_k": args.top_k, "embedding_model": Path(args.model_dir).name},
         "summary": summary,
         "questions": rows,
     }
+    if previous is not None:
+        # Recomputing the summary must not change when or how the questions were measured.
+        report["generated_at"] = previous.get("generated_at", now)
+        report["settings"] = previous.get("settings", report["settings"])
+        report["summary_updated_at"] = now
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if write_xlsx(rows, summary, args.out.with_suffix(".xlsx")):
