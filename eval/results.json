@@ -16,12 +16,13 @@
     "p90_time_ms": 1213,
     "share_under_10s": 1.0,
     "llm_errors": 0,
-    "citation_accuracy": null,
+    "citation_accuracy": 0.829,
     "judge_agreement": null,
-    "judged_answers": 0,
+    "judged_answers": 41,
+    "judges": 1,
     "targets_met": {
       "recall_at_3": false,
-      "citation_accuracy": false,
+      "citation_accuracy": true,
       "share_under_10s": true
     }
   },
@@ -936,5 +937,6 @@
       "error": null,
       "time_ms": 371
     }
-  ]
+  ],
+  "summary_updated_at": "2026-12-09T20:13:44+00:00"
 }
