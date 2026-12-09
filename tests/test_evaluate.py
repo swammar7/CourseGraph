@@ -133,11 +133,28 @@ def test_question_file_is_validated(tmp_path):
 def test_summary_only_recomputes_from_saved_results(tmp_path):
     rows = ev.evaluate(ev.load_questions(_write(tmp_path, QUESTIONS)), _retriever())
     out = tmp_path / "results.json"
-    out.write_text(json.dumps({"questions": rows}), encoding="utf-8")
+    out.write_text(json.dumps({"generated_at": "2026-12-03T21:18:41+00:00",
+                               "settings": {"model": "qwen2.5:3b", "threshold": 0.35},
+                               "questions": rows}), encoding="utf-8")
 
     assert ev.main(["--summary-only", "--out", str(out), "--judgments", str(tmp_path / "none.csv"),
                     "--no-llm"]) == 0
     report = json.loads(out.read_text(encoding="utf-8"))
     assert report["summary"]["recall_at_3"] == 0.5
-    assert report["settings"]["model"] is None
+    assert report["settings"] == {"model": "qwen2.5:3b", "threshold": 0.35}  # measurement settings kept
+    assert report["generated_at"] == "2026-12-03T21:18:41+00:00"
+    assert "summary_updated_at" in report
     assert len(report["questions"]) == 3
+
+
+def test_citation_accuracy_from_a_single_review(tmp_path):
+    rows = ev.evaluate(ev.load_questions(_write(tmp_path, QUESTIONS)), _retriever(),
+                       AnswerService(_retriever(), FakeLLM()))
+    sheet = tmp_path / "judgments.csv"
+    sheet.write_text("id,judge_1,judge_2,note\nq1,1,,ok\nq2,0,,wrong page\n", encoding="utf-8")
+
+    summary = ev.summarize(rows, ev.read_judgments(sheet))
+    assert summary["judges"] == 1
+    assert summary["judged_answers"] == 2
+    assert summary["citation_accuracy"] == 0.5
+    assert summary["judge_agreement"] is None

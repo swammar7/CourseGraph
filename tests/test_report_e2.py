@@ -48,7 +48,7 @@ def test_report_shows_measured_results(tmp_path, fake_embedder):
     html = _client(tmp_path, fake_embedder, RESULTS).get("/report").get_data(as_text=True)
 
     assert "67%" in html                       # Recall@3
-    assert "Median 3100 ms" in html
+    assert "3100" in html and "100% under 10 s" in html and "Median Answer Time" in html
     assert "not judged yet" in html            # citation accuracy pending
     assert "qwen2.5:3b" in html and "all-MiniLM-L6-v2" in html
     assert "COM7093" in html and "SEN5016" in html
@@ -82,3 +82,13 @@ def test_report_shows_judged_citation_accuracy(tmp_path, fake_embedder):
 
     assert "90%" in html and "two judges, 3 answers" in html
     assert "not judged yet" not in html
+
+
+def test_report_shows_single_review_citation_accuracy(tmp_path, fake_embedder):
+    reviewed = json.loads(json.dumps(RESULTS))
+    reviewed["summary"].update(citation_accuracy=0.829, judged_answers=41, judges=1)
+    reviewed["summary"]["targets_met"]["citation_accuracy"] = True
+    html = _client(tmp_path, fake_embedder, reviewed).get("/report").get_data(as_text=True)
+
+    assert "83%" in html and "41 answers reviewed against the slides" in html
+    assert "two judges" not in html
