@@ -1,0 +1,940 @@
+{
+  "generated_at": "2026-12-03T21:18:41+00:00",
+  "settings": {
+    "model": "qwen2.5:3b",
+    "threshold": 0.35,
+    "top_k": 3,
+    "embedding_model": "all-MiniLM-L6-v2"
+  },
+  "summary": {
+    "total_questions": 50,
+    "answerable_questions": 45,
+    "unanswerable_questions": 5,
+    "recall_at_3": 0.756,
+    "rejection_accuracy": 1.0,
+    "median_time_ms": 629,
+    "p90_time_ms": 1213,
+    "share_under_10s": 1.0,
+    "llm_errors": 0,
+    "citation_accuracy": null,
+    "judge_agreement": null,
+    "judged_answers": 0,
+    "targets_met": {
+      "recall_at_3": false,
+      "citation_accuracy": false,
+      "share_under_10s": true
+    }
+  },
+  "questions": [
+    {
+      "id": "econ-01",
+      "course": "COM7093",
+      "question": "What is the conventional benefit/cost ratio formula using present worth?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.2"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.27 (0.54)",
+        "econ_bcr.pdf p.6 (0.50)",
+        "econ_bcr.pdf p.18 (0.48)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "Conventional B/C Ratio with PW B/C = PW(B)/PW(C) [2]",
+      "error": null,
+      "time_ms": 714
+    },
+    {
+      "id": "econ-02",
+      "course": "COM7093",
+      "question": "When is a project acceptable according to its B/C ratio?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.2",
+        "econ_bcr.pdf p.4"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.20 (0.69)",
+        "econ_bcr.pdf p.2 (0.66)",
+        "econ_bcr.pdf p.4 (0.63)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "A project is acceptable according to its B/C ratio if B/C ≥ 1. This is true for both the Conventional B/C Ratio with PW and Conventional B/C Ratio with AW. [2] [3]",
+      "error": null,
+      "time_ms": 731
+    },
+    {
+      "id": "econ-03",
+      "course": "COM7093",
+      "question": "How is the modified B/C ratio calculated with present worth?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.3"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.22 (0.64)",
+        "econ_bcr.pdf p.10 (0.60)",
+        "econ_bcr.pdf p.5 (0.56)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "The modified B/C ratio with present worth (PW) is calculated using the formula: B/C = [PW(B) - PW(O&M)] / I. [1]",
+      "error": null,
+      "time_ms": 497
+    },
+    {
+      "id": "econ-04",
+      "course": "COM7093",
+      "question": "What is the capital recovery amount CR in the annual worth B/C ratio?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.4",
+        "econ_bcr.pdf p.5"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.5 (0.61)",
+        "econ_bcr.pdf p.4 (0.51)",
+        "econ_bcr.pdf p.7 (0.50)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "CR = I (A/P) - S(A/F) [1][3]",
+      "error": null,
+      "time_ms": 410
+    },
+    {
+      "id": "econ-05",
+      "course": "COM7093",
+      "question": "How does the salvage value enter the conventional B/C ratio with present worth?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.6"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.7 (0.67)",
+        "econ_bcr.pdf p.5 (0.58)",
+        "econ_bcr.pdf p.6 (0.58)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The salvage value enters the conventional B/C ratio with present worth (Conventional B/C Ratio with PW) through the term I - PW(S) + PW(O&M), where I is the initial investment in the proposed project, S is the salvage value of the investment, and O&M are the operating and maintenance costs of the proposed project. [3]",
+      "error": null,
+      "time_ms": 845
+    },
+    {
+      "id": "econ-06",
+      "course": "COM7093",
+      "question": "How much does the farmland for the airport runway extension cost?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.8"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.8 (0.72)",
+        "econ_bcr.pdf p.9 (0.57)",
+        "econ_bcr.pdf p.16 (0.46)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The farmland for the airport runway extension costs $350,000. [1]",
+      "error": null,
+      "time_ms": 833
+    },
+    {
+      "id": "econ-07",
+      "course": "COM7093",
+      "question": "What is the total initial investment of the airport runway extension project?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.9"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.8 (0.70)",
+        "econ_bcr.pdf p.9 (0.57)",
+        "econ_bcr.pdf p.16 (0.51)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "1200000 [1][2]",
+      "error": null,
+      "time_ms": 206
+    },
+    {
+      "id": "econ-08",
+      "course": "COM7093",
+      "question": "What is the conventional B/C ratio of the runway extension project?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.10",
+        "econ_bcr.pdf p.11"
+      ],
+      "retrieved": [],
+      "hit_at_3": false,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 304
+    },
+    {
+      "id": "econ-09",
+      "course": "COM7093",
+      "question": "Do the conventional and modified B/C methods always lead to the same conclusion?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.12",
+        "econ_bcr.pdf p.13"
+      ],
+      "retrieved": [],
+      "hit_at_3": false,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 234
+    },
+    {
+      "id": "econ-10",
+      "course": "COM7093",
+      "question": "What are disbenefits in a public-sector project?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.14"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.14 (0.60)",
+        "econ_bcr.pdf p.16 (0.38)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Disbenefits in a public-sector project are negative consequences to the public resulting from the implementation of a public-sector project. Traditionally, disbenefits are treated as negative benefits, meaning they are subtracted from benefits in the numerator of the B/C ratio. Alternatively, disbenefits could be treated as costs, which would involve adding disbenefits to the costs in the denominator of the B/C ratio. [1]",
+      "error": null,
+      "time_ms": 975
+    },
+    {
+      "id": "econ-11",
+      "course": "COM7093",
+      "question": "How does the noise pollution disbenefit change the B/C ratio of the airport project?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.16",
+        "econ_bcr.pdf p.17"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.16 (0.66)",
+        "econ_bcr.pdf p.14 (0.46)",
+        "econ_bcr.pdf p.3 (0.42)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The noise pollution disbenefit changes the B/C ratio by adding it to the cost side of the ratio. Given that the disbenefit is an annual cost of $100,000, it is added to the O&M (operating and maintenance) costs in the denominator of the B/C ratio. This adjustment reflects the negative impact of increased noise levels on homeowners, which is a significant operational cost for the airport. Therefore, the modified B/C ratio with the equivalent annual worth (PW) would be:\n\nB/C = PW(B) - PW(O&M) + PW(Disbenefit)\n\nWhere PW(Disbenefit) is the present worth of the annual disbenefit of $100,000. This adjustment makes the project less desirable as the B/C ratio decreases, indicating a higher cost relative to the benefits.",
+      "error": null,
+      "time_ms": 1751
+    },
+    {
+      "id": "econ-12",
+      "course": "COM7093",
+      "question": "Should the maintenance cost saving of the new bridge be treated as a reduced cost or an increased benefit?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.19"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.19 (0.78)",
+        "econ_bcr.pdf p.6 (0.41)",
+        "econ_bcr.pdf p.7 (0.41)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The maintenance cost saving of the new bridge should be treated as a reduced cost. This is evident from the calculation provided in the document, where the B/C ratio is calculated using the formula B/C = 25,000 / [300,000(A / P,8%,25) - (18,500 - 10,000)]. Here, the maintenance cost saving is subtracted from the benefit, indicating it is considered a reduced cost.",
+      "error": null,
+      "time_ms": 1284
+    },
+    {
+      "id": "econ-13",
+      "course": "COM7093",
+      "question": "Does maximizing the B/C ratio guarantee that the best mutually exclusive project is selected?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.20"
+      ],
+      "retrieved": [],
+      "hit_at_3": false,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 167
+    },
+    {
+      "id": "econ-14",
+      "course": "COM7093",
+      "question": "Which of the three public works projects A, B and C is recommended?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.24"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.23 (0.60)",
+        "econ_bcr.pdf p.21 (0.53)",
+        "econ_bcr.pdf p.25 (0.48)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "Project C is recommended. Project C has the highest Benefit/Cost (B/C) ratio of 2.833, calculated using the formula: (Annual Benefit - Annual O&M Costs) / Capital Investment. For Project A, the B/C ratio is 2.5, and for Project B, it is 2.2. Project C's B/C ratio is the highest, indicating the best value for money. Refer to [1] for the detailed calculations.",
+      "error": null,
+      "time_ms": 1344
+    },
+    {
+      "id": "econ-15",
+      "course": "COM7093",
+      "question": "What are the criticisms and shortcomings of the benefit/cost ratio method?",
+      "answerable": true,
+      "expected": [
+        "econ_bcr.pdf p.27"
+      ],
+      "retrieved": [
+        "econ_bcr.pdf p.27 (0.77)",
+        "econ_bcr.pdf p.1 (0.61)",
+        "econ_bcr.pdf p.14 (0.53)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Criticisms and Shortcomings of the Benefit/Cost Ratio Method include that it is often used as a tool for after-the-fact justifications rather than for project evaluation (1), serious distributional inequities may not be accounted for in B/C studies (1), and qualitative information is often ignored in B/C studies (1). Additionally, disbenefits in the B/C ratio are traditionally treated as negative benefits (3), which could lead to an inaccurate representation of the true cost-benefit ratio of a project.",
+      "error": null,
+      "time_ms": 1093
+    },
+    {
+      "id": "arch-01",
+      "course": "SEN5016",
+      "question": "What is a non-functional property of a software system?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.2"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.2 (0.59)",
+        "sen5016_07.pdf p.23 (0.51)",
+        "sen5016_07.pdf p.16 (0.46)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "A non-functional property of a software system is a constraint on the manner in which the system implements and delivers its functionality. It includes various aspects such as efficiency, complexity, scalability, heterogeneity, adaptability, dependability, reliability, availability, robustness, fault-tolerance, survivability, and safety. [1]",
+      "error": null,
+      "time_ms": 785
+    },
+    {
+      "id": "arch-02",
+      "course": "SEN5016",
+      "question": "How should software components be designed for efficiency?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.7"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.6 (0.63)",
+        "sen5016_07.pdf p.7 (0.58)",
+        "sen5016_07.pdf p.10 (0.56)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Software components should be designed by keeping them \"small\" whenever possible, ensuring that component interfaces are simple and compact, allowing multiple interfaces to the same functionality, separating data components from processing components, and separating data from meta-data. [2]",
+      "error": null,
+      "time_ms": 713
+    },
+    {
+      "id": "arch-03",
+      "course": "SEN5016",
+      "question": "What guidelines apply to software connectors and efficiency?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.9"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.42 (0.66)",
+        "sen5016_07.pdf p.41 (0.64)",
+        "sen5016_07.pdf p.21 (0.63)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "Use explicit connectors, give each connector a clearly defined responsibility, choose the simplest connector suited for the task, be aware of differences between direct and indirect dependencies, and avoid placing application functionality inside connectors. These guidelines apply to software connectors and efficiency, as mentioned on page 42 of (sen5016_07.pdf).",
+      "error": null,
+      "time_ms": 923
+    },
+    {
+      "id": "arch-04",
+      "course": "SEN5016",
+      "question": "What is the IEEE definition of complexity?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.12"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.12 (0.74)",
+        "sen5016_07.pdf p.15 (0.44)",
+        "sen5016_07.pdf p.2 (0.42)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The IEEE definition of complexity is the degree to which a software system or one of its components has a design or implementation that is difficult to understand and verify [1].",
+      "error": null,
+      "time_ms": 646
+    },
+    {
+      "id": "arch-05",
+      "course": "SEN5016",
+      "question": "How should software components be designed to reduce complexity?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.13"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.13 (0.68)",
+        "sen5016_07.pdf p.20 (0.61)",
+        "sen5016_07.pdf p.7 (0.60)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Software components should be designed by separating concerns into different components, keeping only the functionality inside components, and keeping interaction inside connectors. Additionally, components should be made cohesive and insulated from changes in data format. [1]",
+      "error": null,
+      "time_ms": 612
+    },
+    {
+      "id": "arch-06",
+      "course": "SEN5016",
+      "question": "What is the definition of scalability and heterogeneity?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.16"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.16 (0.60)",
+        "sen5016_07.pdf p.2 (0.37)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Scalability is the capability of a software system to be adapted to meet new requirements of size and scope. Heterogeneity is the quality of a software system consisting of multiple disparate constituents or functioning in multiple disparate computing environments. [1]",
+      "error": null,
+      "time_ms": 686
+    },
+    {
+      "id": "arch-07",
+      "course": "SEN5016",
+      "question": "What is portability of a software system?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.16"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.16 (0.72)",
+        "sen5016_07.pdf p.19 (0.65)",
+        "sen5016_07.pdf p.23 (0.64)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Portability is a software system's ability to execute on multiple platforms with minimal modifications and without significant degradation in functional or non-functional characteristics [1].",
+      "error": null,
+      "time_ms": 500
+    },
+    {
+      "id": "arch-08",
+      "course": "SEN5016",
+      "question": "What is adaptability of a software system?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.19"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.19 (0.80)",
+        "sen5016_07.pdf p.16 (0.64)",
+        "sen5016_07.pdf p.21 (0.64)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Adaptability is a software system's ability to satisfy new requirements and adjust to new operating conditions during its lifetime [1].",
+      "error": null,
+      "time_ms": 460
+    },
+    {
+      "id": "arch-09",
+      "course": "SEN5016",
+      "question": "What is the difference between reliability and availability?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.23",
+        "sen5016_07.pdf p.34"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.34 (0.74)",
+        "sen5016_07.pdf p.35 (0.65)",
+        "sen5016_07.pdf p.23 (0.60)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Reliability and availability are both properties of software, but they focus on different aspects. Reliability refers to the probability that a system will perform its intended functionality under specified design limits, without failure, over a given time period. On the other hand, availability is the probability that a system is operational at a particular time. Therefore, reliability ensures that the system can perform its tasks without failure, while availability ensures that the system is operational and ready to perform its tasks when needed. [3]",
+      "error": null,
+      "time_ms": 1213
+    },
+    {
+      "id": "arch-10",
+      "course": "SEN5016",
+      "question": "How can architectural configurations improve dependability?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.24"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.45 (0.65)",
+        "sen5016_07.pdf p.44 (0.61)",
+        "sen5016_07.pdf p.14 (0.60)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "Architectural configurations can improve dependability by eliminating unnecessary dependencies, managing all dependencies explicitly, and using hierarchical (de)composition. These configurations help in ensuring that only essential components are interconnected, reducing the risk of failures due to indirect dependencies. By explicitly managing all dependencies, the architecture can better control the interactions between components, thereby enhancing the overall system's reliability. Additionally, hierarchical decomposition allows for a more organized structure, making it easier to manage and maintain the system, which in turn contributes to its dependability. [3]",
+      "error": null,
+      "time_ms": 1189
+    },
+    {
+      "id": "arch-11",
+      "course": "SEN5016",
+      "question": "What are the parts of a quality attribute scenario?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.25",
+        "sen5016_07.pdf p.26"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.25 (0.67)",
+        "sen5016_07.pdf p.26 (0.52)",
+        "sen5016_07.pdf p.30 (0.51)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "A quality attribute scenario has these parts: 1. Stimulus 2. Stimulus source 3. Response 4. Response measure 5. Environment 6. Artifact [1][2]",
+      "error": null,
+      "time_ms": 678
+    },
+    {
+      "id": "arch-12",
+      "course": "SEN5016",
+      "question": "What is an architectural tactic?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.28"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.28 (0.65)",
+        "sen5016_07.pdf p.29 (0.54)",
+        "sen5016_07.pdf p.39 (0.50)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "An architectural tactic is a primitive design technique that an architect can use to achieve a quality attribute response. [1]",
+      "error": null,
+      "time_ms": 1156
+    },
+    {
+      "id": "arch-13",
+      "course": "SEN5016",
+      "question": "What is the goal of performance tactics?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.31"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.32 (0.78)",
+        "sen5016_07.pdf p.31 (0.75)",
+        "sen5016_07.pdf p.30 (0.47)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The goal of performance tactics is to generate a response to events arriving at the system under some time-based or resource-based constraint. The event can be a single event or a stream, and is the trigger to perform computation. Performance tactics control the time or resources used to generate a response. [1][2]",
+      "error": null,
+      "time_ms": 702
+    },
+    {
+      "id": "arch-14",
+      "course": "SEN5016",
+      "question": "What is the heartbeat tactic for detecting faults?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.37"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.37 (0.65)",
+        "sen5016_07.pdf p.38 (0.44)",
+        "sen5016_07.pdf p.35 (0.41)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Heartbeat: a periodic message exchange between a system monitor and a process being monitored. [1]",
+      "error": null,
+      "time_ms": 510
+    },
+    {
+      "id": "arch-15",
+      "course": "SEN5016",
+      "question": "What is graceful degradation when recovering from faults?",
+      "answerable": true,
+      "expected": [
+        "sen5016_07.pdf p.38"
+      ],
+      "retrieved": [
+        "sen5016_07.pdf p.38 (0.74)",
+        "sen5016_07.pdf p.35 (0.55)",
+        "sen5016_07.pdf p.23 (0.53)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Graceful Degradation is a strategy used in recovering from faults where the system maintains the most critical system functions in the presence of component failures, dropping less critical functions. This approach helps in maintaining the essential services even when some components fail, ensuring that the system does not completely fail. [1]",
+      "error": null,
+      "time_ms": 796
+    },
+    {
+      "id": "regex-01",
+      "course": "SEN0414",
+      "question": "What does re.compile return?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.9"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.4 (0.50)",
+        "sen0414_ch09.pdf p.7 (0.42)",
+        "sen0414_ch09.pdf p.3 (0.40)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "re.compile returns a compiled pattern object. [1]",
+      "error": null,
+      "time_ms": 411
+    },
+    {
+      "id": "regex-02",
+      "course": "SEN0414",
+      "question": "What does search return when the pattern is not found?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.4",
+        "sen0414_ch09.pdf p.9"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.4 (0.64)",
+        "sen0414_ch09.pdf p.9 (0.56)",
+        "sen0414_ch09.pdf p.3 (0.54)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "search returns None when the pattern is not found. [1] [2]",
+      "error": null,
+      "time_ms": 502
+    },
+    {
+      "id": "regex-03",
+      "course": "SEN0414",
+      "question": "What is the difference between match, search and fullmatch?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.10"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.10 (0.51)",
+        "sen0414_ch09.pdf p.4 (0.50)",
+        "sen0414_ch09.pdf p.9 (0.41)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "match looks only at the start of the text. It finds a match if the pattern matches from the very beginning. search looks anywhere in the text. It finds a match if the pattern matches anywhere within the text. fullmatch needs the whole text to fit the pattern. It finds a match only if the pattern matches from the start to the end of the text. [1]",
+      "error": null,
+      "time_ms": 1025
+    },
+    {
+      "id": "regex-04",
+      "course": "SEN0414",
+      "question": "Who published the search algorithm that compiles the pattern first, and when?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.7"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.7 (0.70)",
+        "sen0414_ch09.pdf p.4 (0.55)",
+        "sen0414_ch09.pdf p.3 (0.42)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Ken Thompson published the search algorithm that compiles the pattern first in June 1968. [1]",
+      "error": null,
+      "time_ms": 496
+    },
+    {
+      "id": "regex-05",
+      "course": "SEN0414",
+      "question": "How are groups numbered in a regular expression?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.14"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.12 (0.54)",
+        "sen0414_ch09.pdf p.14 (0.50)",
+        "sen0414_ch09.pdf p.5 (0.47)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Groups are numbered from 1, in the order of their opening parenthesis. [2]",
+      "error": null,
+      "time_ms": 475
+    },
+    {
+      "id": "regex-06",
+      "course": "SEN0414",
+      "question": "How do named groups work and what does groupdict return?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.16"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.16 (0.62)",
+        "sen0414_ch09.pdf p.15 (0.41)",
+        "sen0414_ch09.pdf p.14 (0.39)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Named groups work by giving a group a name, allowing the parts to be reached by name rather than by number. groupdict returns a dictionary of every named group. [1]",
+      "error": null,
+      "time_ms": 648
+    },
+    {
+      "id": "regex-07",
+      "course": "SEN0414",
+      "question": "What does a caret inside a character set do?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.18"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.18 (0.40)",
+        "sen0414_ch09.pdf p.13 (0.39)",
+        "sen0414_ch09.pdf p.12 (0.35)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "A caret inside a character set turns the set upside down, meaning it matches any character not listed in the set. [1]",
+      "error": null,
+      "time_ms": 510
+    },
+    {
+      "id": "regex-08",
+      "course": "SEN0414",
+      "question": "What do the shorthand classes \\d, \\w and \\s match?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.13",
+        "sen0414_ch09.pdf p.19"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.20 (0.61)",
+        "sen0414_ch09.pdf p.19 (0.61)",
+        "sen0414_ch09.pdf p.12 (0.57)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "\\d, \\w and \\s match digit, word character, and space respectively. [1] [2]",
+      "error": null,
+      "time_ms": 478
+    },
+    {
+      "id": "regex-09",
+      "course": "SEN0414",
+      "question": "What is the difference between greedy and lazy matching?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.22",
+        "sen0414_ch09.pdf p.25"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.25 (0.41)",
+        "sen0414_ch09.pdf p.22 (0.38)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "Greedy matching takes as much as it can, while lazy matching stops at the first possible match. [1] [2]",
+      "error": null,
+      "time_ms": 494
+    },
+    {
+      "id": "regex-10",
+      "course": "SEN0414",
+      "question": "What does the \\b word boundary match?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.26",
+        "sen0414_ch09.pdf p.27"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.27 (0.55)",
+        "sen0414_ch09.pdf p.32 (0.39)",
+        "sen0414_ch09.pdf p.20 (0.38)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "\\b matches the edge of a word. It finds each word that starts with cat in the example provided. It also finds cat only when it sits inside a word in another example. [1]",
+      "error": null,
+      "time_ms": 611
+    },
+    {
+      "id": "regex-11",
+      "course": "SEN0414",
+      "question": "What is a look-ahead assertion in a regular expression?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.28"
+      ],
+      "retrieved": [],
+      "hit_at_3": false,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 346
+    },
+    {
+      "id": "regex-12",
+      "course": "SEN0414",
+      "question": "What does findall return when the pattern has groups?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.31"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.31 (0.55)",
+        "sen0414_ch09.pdf p.29 (0.53)",
+        "sen0414_ch09.pdf p.40 (0.50)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "findall returns a list of every match. With no groups in the pattern, each item is a string. With groups, each item is a tuple of the groups. [1]",
+      "error": null,
+      "time_ms": 728
+    },
+    {
+      "id": "regex-13",
+      "course": "SEN0414",
+      "question": "How can re.sub use a function as the replacement?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.34"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.34 (0.49)",
+        "sen0414_ch09.pdf p.33 (0.43)",
+        "sen0414_ch09.pdf p.45 (0.37)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The re.sub() function in Python can use a function as the replacement by passing a lambda function to it. This lambda function receives each Match object and returns the text to be used in the replacement. For example, the code `print(re.sub(r'\\d+', lambda m: str(int(m.group()) * 2), '3 cats 12 dogs'))` demonstrates this. Here, the lambda function multiplies the number found by the Match object by 2.",
+      "error": null,
+      "time_ms": 1084
+    },
+    {
+      "id": "regex-14",
+      "course": "SEN0414",
+      "question": "What does the re.DOTALL flag do?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.35"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.37 (0.38)"
+      ],
+      "hit_at_3": false,
+      "covered": true,
+      "answer": "The re.DOTALL flag does not have a specific name in the flags mentioned in the given text. The closest equivalent is the re.S flag, which is described as 16 dot crosses a line break. [1]",
+      "error": null,
+      "time_ms": 574
+    },
+    {
+      "id": "regex-15",
+      "course": "SEN0414",
+      "question": "How does the strong password check work with regular expressions?",
+      "answerable": true,
+      "expected": [
+        "sen0414_ch09.pdf p.42"
+      ],
+      "retrieved": [
+        "sen0414_ch09.pdf p.42 (0.64)",
+        "sen0414_ch09.pdf p.39 (0.51)",
+        "sen0414_ch09.pdf p.48 (0.47)"
+      ],
+      "hit_at_3": true,
+      "covered": true,
+      "answer": "The strong password check works by using a set of regular expressions to ensure that a password meets certain criteria. Specifically, it checks for eight characters, at least one small letter, at least one capital letter, and at least one digit. This is implemented through a function `is_strong` which iterates over a list of four regular expressions, each corresponding to one of the criteria. The function `is_strong` returns `True` if all four regular expressions find a match in the password, indicating that the password is strong according to the defined criteria.",
+      "error": null,
+      "time_ms": 1335
+    },
+    {
+      "id": "none-01",
+      "course": "COM7093",
+      "question": "How do you calculate the internal rate of return (IRR) of a project?",
+      "answerable": false,
+      "expected": [],
+      "retrieved": [],
+      "hit_at_3": null,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 278
+    },
+    {
+      "id": "none-02",
+      "course": "COM7093",
+      "question": "What is straight-line depreciation?",
+      "answerable": false,
+      "expected": [],
+      "retrieved": [],
+      "hit_at_3": null,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 308
+    },
+    {
+      "id": "none-03",
+      "course": "SEN5016",
+      "question": "What are the seven layers of the OSI network model?",
+      "answerable": false,
+      "expected": [],
+      "retrieved": [],
+      "hit_at_3": null,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 188
+    },
+    {
+      "id": "none-04",
+      "course": "SEN0414",
+      "question": "How do you read an Excel file with openpyxl?",
+      "answerable": false,
+      "expected": [],
+      "retrieved": [],
+      "hit_at_3": null,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 73
+    },
+    {
+      "id": "none-05",
+      "course": "SEN0414",
+      "question": "What is a Python decorator and how do you write one?",
+      "answerable": false,
+      "expected": [],
+      "retrieved": [],
+      "hit_at_3": null,
+      "covered": false,
+      "answer": "No source was found in the uploaded documents for this question.",
+      "error": null,
+      "time_ms": 371
+    }
+  ]
+}
