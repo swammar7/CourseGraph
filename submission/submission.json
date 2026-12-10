@@ -1,0 +1,1238 @@
+{
+ "tool": "project_submission",
+ "version": "2.2.0",
+ "builtFrom": "proposal_tool 4.15.0",
+ "stage": "final",
+ "stageLabel": "Final submission",
+ "stageFills": "Everything in the proposal, brought up to date, plus the delivered system's evidence: which stories were delivered, what each objective achieved, test results and the release, validation with end users, and lessons learned. The work log covers the whole term.",
+ "saved": "2026-12-10T19:25:34.112Z",
+ "proposal": {
+  "course": "SEN0414",
+  "semester": "2026-2027 Fall",
+  "tech": [
+   "RDFLibPython",
+   "PySHACLLib",
+   "SHACLCore",
+   "SPARQLFamily",
+   "SKOSVocabularyModel",
+   "PROVOStandard",
+   "GraphRAGPattern"
+  ],
+  "stage": "final",
+  "projectKinds": [
+   "PK_Search",
+   "PK_GraphRAG"
+  ],
+  "modules": [
+   {
+    "name": "PDF ingestion and graph builder",
+    "kind": "module",
+    "what": "Reads uploaded PDFs, splits them into pages and chunks, and writes them to the RDF graph with their embeddings",
+    "owner": "Ahmet Celal Koç",
+    "second": "Melisa Zeynep Sarıgüzel",
+    "epic": "E1"
+   },
+   {
+    "name": "Course ontology and SHACL shapes",
+    "kind": "module",
+    "what": "The document, page, chunk and topic model, the SKOS topic scheme and the shapes every uploaded file must pass",
+    "owner": "Ahmet Celal Koç",
+    "second": "M. Ammar Cashlan",
+    "epic": "E1"
+   },
+   {
+    "name": "Hybrid retriever and answer service",
+    "kind": "module",
+    "what": "Filters chunks with SPARQL, ranks them by embedding similarity, asks the local LLM for an answer and attaches page citations",
+    "owner": "Melisa Zeynep Sarıgüzel",
+    "second": "Ahmet Celal Koç",
+    "epic": "E2"
+   },
+   {
+    "name": "Quality report and evaluation set",
+    "kind": "feature",
+    "what": "The 50-question evaluation set and the /report page with Recall@3, citation accuracy and answer time",
+    "owner": "Melisa Zeynep Sarıgüzel",
+    "second": "M. Ammar Cashlan",
+    "epic": "E3"
+   },
+   {
+    "name": "Student web interface",
+    "kind": "feature",
+    "what": "The single Flask page to upload PDFs, choose a course, ask a question and open each cited page",
+    "owner": "M. Ammar Cashlan",
+    "second": "Melisa Zeynep Sarıgüzel",
+    "epic": "E3"
+   },
+   {
+    "kind": "module",
+    "what": "pytest cases for every story and the GitHub Actions workflow that runs them and the SHACL check on every push",
+    "owner": "M. Ammar Cashlan",
+    "second": "Ahmet Celal Koç",
+    "name": "Test suite and CI pipeline",
+    "epic": "E3"
+   }
+  ],
+  "repo": "https://github.com/swammar7/CourseGraph",
+  "team": [
+   {
+    "name": "Melisa Zeynep Sarıgüzel",
+    "no": "2300008095",
+    "email": "2300008095@stu.iku.edu.tr",
+    "share": "34",
+    "admin": [
+     "A_TeamLead",
+     "A_CustomerLiaison",
+     "A_DocLead",
+     "A_QualityLead"
+    ],
+    "dev": [
+     "R_Analyst",
+     "R_AI"
+    ]
+   },
+   {
+    "name": "Ahmet Celal Koç",
+    "no": "2200005171",
+    "email": "2200005171@stu.iku.edu.tr",
+    "share": "33",
+    "admin": [
+     "A_Facilitator"
+    ],
+    "dev": [
+     "R_Ontologist",
+     "R_Backend",
+     "R_Architect"
+    ]
+   },
+   {
+    "name": "M. Ammar Cashlan",
+    "no": "2200002676",
+    "email": "2200002676@stu.iku.edu.tr",
+    "share": "33",
+    "admin": [
+     "A_LogSteward",
+     "A_ReleaseManager"
+    ],
+    "dev": [
+     "R_Frontend",
+     "R_Tester",
+     "R_Ops"
+    ]
+   }
+  ],
+  "leads": {
+   "P01": "Melisa Zeynep Sarıgüzel",
+   "P02": "Melisa Zeynep Sarıgüzel",
+   "P03": "Melisa Zeynep Sarıgüzel",
+   "P04": "Ahmet Celal Koç",
+   "P05": "Ahmet Celal Koç",
+   "P06": "Ahmet Celal Koç",
+   "P08": "Melisa Zeynep Sarıgüzel",
+   "P07": "Ahmet Celal Koç",
+   "P09": "M. Ammar Cashlan",
+   "P10": "M. Ammar Cashlan",
+   "P11": "Melisa Zeynep Sarıgüzel",
+   "P12": "M. Ammar Cashlan",
+   "P13": "M. Ammar Cashlan",
+   "P14": "M. Ammar Cashlan"
+  },
+  "worklog": [
+   {
+    "seq": 1,
+    "ts": "2026-10-17T16:49:20.844Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P03",
+    "story": "",
+    "hours": 1.25,
+    "description": "Talked to classmates about how they revise from course PDFs",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "GENESIS",
+    "hash": "4ee1ec6778232c5b30e83ae2a3268e50ea274053910a2589a9aee9d4d715ffd8"
+   },
+   {
+    "seq": 2,
+    "ts": "2026-10-17T16:50:16.191Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P03",
+    "story": "",
+    "hours": 1.25,
+    "description": "Wrote the mission, problem, goals and stories in the proposal workbench",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "4ee1ec6778232c5b30e83ae2a3268e50ea274053910a2589a9aee9d4d715ffd8",
+    "hash": "c845d8344786616c3d3a856ff3062b2913a3bd883a077348000ed65767cb5bf2"
+   },
+   {
+    "seq": 3,
+    "ts": "2026-10-17T16:51:00.893Z",
+    "member": "Ahmet Celal Koç",
+    "process": "P06",
+    "story": "",
+    "hours": 1.5,
+    "description": "Reviewed the pdf-ai-query prototype code and listed what it cannot do",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "c845d8344786616c3d3a856ff3062b2913a3bd883a077348000ed65767cb5bf2",
+    "hash": "d4145f5bfcbd17c49b8f9712e4cc8d354c816096e2dd1f62500ecc0da0bdc598"
+   },
+   {
+    "seq": 4,
+    "ts": "2026-10-17T16:51:31.109Z",
+    "member": "Ahmet Celal Koç",
+    "process": "P05",
+    "story": "",
+    "hours": 1.5,
+    "description": "Drafted the document, page, chunk and topic classes for the graph",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "d4145f5bfcbd17c49b8f9712e4cc8d354c816096e2dd1f62500ecc0da0bdc598",
+    "hash": "08fceb28d640789ba81613ec653e95f71ca06b90daa19f4ca6aa13ded1f1404b"
+   },
+   {
+    "seq": 5,
+    "ts": "2026-10-17T16:55:18.895Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P10",
+    "story": "",
+    "hours": 1,
+    "description": "Created the GitHub repository and invited the team and the instructor",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "08fceb28d640789ba81613ec653e95f71ca06b90daa19f4ca6aa13ded1f1404b",
+    "hash": "6bcde92368661c89fb88234de5c70f7ca5cb038f70aafd58230270c6243a1ebe"
+   },
+   {
+    "seq": 6,
+    "ts": "2026-10-17T16:55:40.109Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P09",
+    "story": "",
+    "hours": 1.5,
+    "description": "Wrote the definition of done and the test cases for each story",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "6bcde92368661c89fb88234de5c70f7ca5cb038f70aafd58230270c6243a1ebe",
+    "hash": "dfe33d7d2425a923e085dfd9be7fe97e4c59b9462e63d3e54d57639f25e6f219"
+   },
+   {
+    "seq": 7,
+    "ts": "2026-10-17T17:41:05.838Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P01",
+    "story": "",
+    "hours": 1,
+    "description": "Defined the project mission, end users and scope for the CourseGraph proposal",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "dfe33d7d2425a923e085dfd9be7fe97e4c59b9462e63d3e54d57639f25e6f219",
+    "hash": "9a8b0f9fdc36c8631092b7ff57c485b965b2f72ee732ad9c4c43bd2bdce8c338"
+   },
+   {
+    "seq": 8,
+    "ts": "2026-12-10T18:51:49.115Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P07",
+    "story": "S3",
+    "hours": 2,
+    "description": "Added the hybrid retriever with SPARQL course filter, top-3 cosine ranking and similarity threshold (work of 9 Nov)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/219a77a",
+    "kind": "work",
+    "ref": "",
+    "prev": "9a8b0f9fdc36c8631092b7ff57c485b965b2f72ee732ad9c4c43bd2bdce8c338",
+    "hash": "c33b90511e1f266a4d33dafc5044ca95ed26ac81fe60baf09e3e6f4e85453d28"
+   },
+   {
+    "seq": 9,
+    "ts": "2026-12-10T18:51:49.849Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P07",
+    "story": "S3",
+    "hours": 1.5,
+    "description": "Added the local Ollama answer service with numbered page citations and a localhost-only client (work of 11 Nov)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/954c26e",
+    "kind": "work",
+    "ref": "",
+    "prev": "c33b90511e1f266a4d33dafc5044ca95ed26ac81fe60baf09e3e6f4e85453d28",
+    "hash": "2b9ab2b6f7ecb095a88ff32ed106ebba9ee2f8cc9119b1fc386dcbb11b3906c8"
+   },
+   {
+    "seq": 10,
+    "ts": "2026-12-10T18:51:50.617Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P09",
+    "story": "S4",
+    "hours": 1.5,
+    "description": "Added story tests for the retriever and the answer service, including the no-source reply (work of 10-13 Nov)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/2c5d037",
+    "kind": "work",
+    "ref": "",
+    "prev": "2b9ab2b6f7ecb095a88ff32ed106ebba9ee2f8cc9119b1fc386dcbb11b3906c8",
+    "hash": "e59949d354e3adab606264ba1e2fe0ba24f42b26dd95685a67d0b07dc2a1e581"
+   },
+   {
+    "seq": 11,
+    "ts": "2026-12-10T18:51:51.365Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P08",
+    "story": "S5",
+    "hours": 2,
+    "description": "Connected retriever, answer service, PROV-O records and PDF page links to the web app and merged PR #4 (work of 13-20 Nov)",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/4",
+    "kind": "work",
+    "ref": "",
+    "prev": "e59949d354e3adab606264ba1e2fe0ba24f42b26dd95685a67d0b07dc2a1e581",
+    "hash": "52d7e7367d5671bc129f7530f6a51ef6c9843a9a0ab1c96041454f3bb1a101d6"
+   },
+   {
+    "seq": 12,
+    "ts": "2026-12-10T18:51:52.117Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P09",
+    "story": "S6",
+    "hours": 3,
+    "description": "Prepared the evaluation script, the 50-question evaluation set and the three course PDFs (work of 21-23 Nov)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/1880f9c",
+    "kind": "work",
+    "ref": "",
+    "prev": "52d7e7367d5671bc129f7530f6a51ef6c9843a9a0ab1c96041454f3bb1a101d6",
+    "hash": "5d5c00caee00b6a8c56db0452ec02a914f57e9abf32474f831ee53be3b459cc8"
+   },
+   {
+    "seq": 13,
+    "ts": "2026-12-10T18:51:52.864Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P09",
+    "story": "S6",
+    "hours": 3,
+    "description": "Organised the evaluation run, added the results and citation review, updated the quality report and docs, merged PR #5 (work of 27 Nov - 9 Dec)",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/5",
+    "kind": "work",
+    "ref": "",
+    "prev": "5d5c00caee00b6a8c56db0452ec02a914f57e9abf32474f831ee53be3b459cc8",
+    "hash": "8a9ce7ccac376d57af2bf1a04ce01393e96a6e54d99717dc490d88b813275a32"
+   },
+   {
+    "seq": 14,
+    "ts": "2026-12-10T18:51:53.597Z",
+    "member": "Melisa Zeynep Sarıgüzel",
+    "process": "P13",
+    "story": "",
+    "hours": 0.5,
+    "description": "Removed old prototype files from the repository as maintenance work before the release (work of 9 Dec)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/f595bfa",
+    "kind": "work",
+    "ref": "",
+    "prev": "8a9ce7ccac376d57af2bf1a04ce01393e96a6e54d99717dc490d88b813275a32",
+    "hash": "e77570bf94b250aae0adb7ee09611b06b5e0c7ce5eefeec911f4e5d6dca598eb"
+   },
+   {
+    "seq": 15,
+    "ts": "2026-12-10T18:53:18.207Z",
+    "member": "Ahmet Celal Koç",
+    "process": "P07",
+    "story": "S1",
+    "hours": 5,
+    "description": "Implemented PDF ingestion, page-aware chunking, local embeddings and the RDF graph store (work of 25 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/93912a0",
+    "kind": "work",
+    "ref": "",
+    "prev": "e77570bf94b250aae0adb7ee09611b06b5e0c7ce5eefeec911f4e5d6dca598eb",
+    "hash": "f6dd630b437774487495c51c6e7315baeddab5540cc51207f4e2dc89f33452ee"
+   },
+   {
+    "seq": 16,
+    "ts": "2026-12-10T18:53:18.948Z",
+    "member": "Ahmet Celal Koç",
+    "process": "P05",
+    "story": "S1",
+    "hours": 2,
+    "description": "Wrote the course ontology and the SHACL shapes for documents, pages and chunks (work of 25 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/93912a0",
+    "kind": "work",
+    "ref": "",
+    "prev": "f6dd630b437774487495c51c6e7315baeddab5540cc51207f4e2dc89f33452ee",
+    "hash": "54367c266c976a4f76b128d4e0c730df77e7babd76dcca677babc412e1d19b9b"
+   },
+   {
+    "seq": 17,
+    "ts": "2026-12-10T18:53:19.759Z",
+    "member": "Ahmet Celal Koç",
+    "process": "P09",
+    "story": "S2",
+    "hours": 2,
+    "description": "Added SHACL negative tests and the test that refuses a scanned PDF without text (work of 25 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/2b586e5",
+    "kind": "work",
+    "ref": "",
+    "prev": "54367c266c976a4f76b128d4e0c730df77e7babd76dcca677babc412e1d19b9b",
+    "hash": "d76f3866201b63d2b6cee50e53b55145fab3387543f027dbe2f8e225b5e8315e"
+   },
+   {
+    "seq": 18,
+    "ts": "2026-12-10T18:53:20.509Z",
+    "member": "Ahmet Celal Koç",
+    "process": "P08",
+    "story": "S5",
+    "hours": 2,
+    "description": "Added the SPARQL course-chunk interface and the E1 integration contract used by E2 (work of 25 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/2b586e5",
+    "kind": "work",
+    "ref": "",
+    "prev": "d76f3866201b63d2b6cee50e53b55145fab3387543f027dbe2f8e225b5e8315e",
+    "hash": "c7edec6449ff4c8955875e6f5f0522454a20e8daf35af05c156ca1fd0a013e8a"
+   },
+   {
+    "seq": 19,
+    "ts": "2026-12-10T18:53:21.275Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P07",
+    "story": "S1",
+    "hours": 4,
+    "description": "Built the Flask web interface skeleton and the first pytest suite in PR #1 (work of 23 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/1",
+    "kind": "work",
+    "ref": "",
+    "prev": "c7edec6449ff4c8955875e6f5f0522454a20e8daf35af05c156ca1fd0a013e8a",
+    "hash": "5a8cc00ddb0a5a437e7d804fa68e01be5d46dff7e3b3da3e25a1e926b9352e2f"
+   },
+   {
+    "seq": 20,
+    "ts": "2026-12-10T18:53:22.026Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P08",
+    "story": "S1",
+    "hours": 4,
+    "description": "Integrated the RDF knowledge graph with the student web interface and course filter in PR #3 (work of 30 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/3",
+    "kind": "work",
+    "ref": "",
+    "prev": "5a8cc00ddb0a5a437e7d804fa68e01be5d46dff7e3b3da3e25a1e926b9352e2f",
+    "hash": "966eec1b3b1351181e266c63b640dc414ec284db466f79990c29973985e878c9"
+   },
+   {
+    "seq": 21,
+    "ts": "2026-12-10T18:53:22.773Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P07",
+    "story": "S6",
+    "hours": 2,
+    "description": "Added the quality report page layout and the shared base template for the web pages (work of 30 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/cd4f48c",
+    "kind": "work",
+    "ref": "",
+    "prev": "966eec1b3b1351181e266c63b640dc414ec284db466f79990c29973985e878c9",
+    "hash": "5e93d12fdbefb12b1bf3e96ea59595f57de8093194e91d96a8eadf86053ca8c6"
+   },
+   {
+    "seq": 22,
+    "ts": "2026-12-10T18:53:23.473Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P09",
+    "story": "S1",
+    "hours": 2,
+    "description": "Wrote web route tests for the upload, question and report pages of the interface (work of 30 Oct)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/cd4f48c",
+    "kind": "work",
+    "ref": "",
+    "prev": "5e93d12fdbefb12b1bf3e96ea59595f57de8093194e91d96a8eadf86053ca8c6",
+    "hash": "a815e20dae1a0ccd04d00d4ae7270aae3fa8a059ac1f0dfd9523bbcbee272fad"
+   },
+   {
+    "seq": 23,
+    "ts": "2026-12-10T18:53:24.206Z",
+    "member": "M. Ammar Cashlan",
+    "process": "P10",
+    "story": "",
+    "hours": 1,
+    "description": "Added the GitHub Actions CI workflow and published the tagged release v1.0.0 (work of 10 Dec)",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/60f3286",
+    "kind": "work",
+    "ref": "",
+    "prev": "a815e20dae1a0ccd04d00d4ae7270aae3fa8a059ac1f0dfd9523bbcbee272fad",
+    "hash": "e4f3980d9cbe9f0e27f41fc1f63e583b196fb29d91613a240d7fbb7fc7dc597a"
+   }
+  ],
+  "customers": [
+   {
+    "name": "Güray Tahan",
+    "contact": "Güray Tahan, Computer Engineering student at İKÜ",
+    "reached": "WhatsApp message and short follow-up chat, 10 October 2026",
+    "relation": "client",
+    "gets": "a study assistant that answers questions from their own course PDFs and shows the page each answer comes from"
+   },
+   {
+    "name": "Hasan Mert Yıldırım",
+    "contact": "Hasan Mert Yıldırım, Computer Engineering student at İKÜ",
+    "reached": "WhatsApp message and short follow-up chat, 13 October 2026",
+    "relation": "client",
+    "gets": "a study assistant that answers questions from their own course PDFs and shows the page each answer comes from"
+   },
+   {
+    "name": "Nida Akın",
+    "contact": "Nida Akın, Computer Engineering student at İKÜ",
+    "reached": "WhatsApp message and short follow-up chat, 15 October 2026",
+    "relation": "client",
+    "gets": "a study assistant that answers questions from their own course PDFs and shows the page each answer comes from"
+   },
+   {
+    "contact": "Mahfouz Khalil, Computer Engineering student at İKÜ",
+    "name": "Mahfouz Khalil",
+    "reached": "WhatsApp message and short follow-up chat, 16 October 2026",
+    "relation": "client",
+    "gets": "a study assistant that answers questions from their own course PDFs and shows the page each answer comes from"
+   }
+  ],
+  "endUsers": [
+   {
+    "group": "Course student",
+    "who": "İKÜ undergraduate students who study from the lecture slides and notes published on CATS",
+    "task": "uploads the PDFs of a course and asks questions while revising, then opens the cited pages",
+    "frequency": "weekly",
+    "device": "laptop browser"
+   },
+   {
+    "group": "Study group lead",
+    "who": "a student who organises a study group for one course and shares material with classmates",
+    "task": "uploads the full PDF set of a course once and checks that answers cite the right slides",
+    "frequency": "weekly",
+    "device": "laptop browser"
+   }
+  ],
+  "problem": "Students in the Computer Engineering department revise from the lecture PDFs each course publishes on CATS. A fourth-year student typically takes five or six courses, and each course publishes around 10 to 14 slide decks and notes per term, so a single student revises from roughly 60 to 80 PDFs and several hundred pages. To find where a concept such as third normal form or a Fourier transform property is explained, students open files one by one and use the viewer's word search, which only finds exact words and misses slides that explain the idea in other terms. Classmates we talked to estimated that, in exam weeks, finding the right slide for one question takes about 5 to 10 minutes. General chatbots answer quickly but do not use the course's own material, mix in other definitions, and cannot show which slide an answer comes from, so students cannot trust them for the exam. Our earlier prototype indexes only one PDF placed in a folder, must be re-run by hand for every new file, and returns one matching paragraph without a generated answer or a page reference.",
+  "title": "CourseGraph: a knowledge-graph assistant that answers questions from course PDFs with cited sources",
+  "mission": "Give every Course student and Study group lead at İKÜ a local assistant that turns their course PDFs into a knowledge graph of documents, pages and topics, answers their questions only from that graph with the page each statement comes from, and refuses when the documents do not cover the question.",
+  "missionOrigin": "IOrigin_Derived",
+  "outcome": "A student uploads the PDFs of a course from one web page, asks a question in their own words and, within seconds, reads an answer whose every part links to the document and page it came from; when the material does not cover the question, the assistant says so instead of guessing.",
+  "areas": [
+   {
+    "area": "Course-document knowledge graph",
+    "where": "ingest/ and graph/",
+    "measure": "prototype stores one PDF as a JSON list of vectors"
+   },
+   {
+    "area": "Retrieval and grounded answering",
+    "where": "assistant/",
+    "measure": "prototype returns one matching chunk, no answer, no page reference"
+   },
+   {
+    "area": "Web interface and quality report",
+    "where": "web/ and tests/",
+    "measure": "prototype has one Flask page; no tests, no metrics"
+   }
+  ],
+  "deliverables": [
+   {
+    "text": "PDF upload and ingestion into an RDF graph of documents, pages and chunks",
+    "area": "A1",
+    "layer": "Layer_Product",
+    "kind": "Kind_Functional"
+   },
+   {
+    "text": "Course ontology with a SKOS topic scheme and SHACL shapes",
+    "area": "A1",
+    "layer": "Layer_Product",
+    "kind": "Kind_Functional"
+   },
+   {
+    "text": "Hybrid retrieval (SPARQL filter plus embedding similarity) returning the top 3 chunks with page numbers",
+    "area": "A2",
+    "layer": "Layer_Product",
+    "kind": "Kind_Functional"
+   },
+   {
+    "text": "Local LLM answer through Ollama with page citations and a PROV-O record",
+    "area": "A2",
+    "layer": "Layer_Product",
+    "kind": "Kind_Functional"
+   },
+   {
+    "text": "An answer is returned in under 10 seconds for 90% of test questions on a student laptop",
+    "area": "A2",
+    "layer": "Layer_Product",
+    "kind": "Kind_NonFunctional"
+   },
+   {
+    "text": "Single web page for upload, questions and the /report quality page",
+    "area": "A3",
+    "layer": "Layer_Product",
+    "kind": "Kind_Functional"
+   },
+   {
+    "text": "pytest suite, 50-question evaluation set and GitHub Actions workflow",
+    "area": "A3",
+    "layer": "Layer_Work",
+    "kind": "Kind_NonFunctional"
+   }
+  ],
+  "exclusions": [
+   {
+    "what": "Cloud LLM APIs such as hosted chat models",
+    "why": "documents and questions stay on the student's computer and the tool must be free to run"
+   },
+   {
+    "what": "OCR of scanned PDFs without a text layer",
+    "why": "text recognition is a separate problem; such files are refused with a clear message"
+   },
+   {
+    "what": "User accounts and sharing between students",
+    "why": "the tool runs locally for one student at a time"
+   },
+   {
+    "what": "Publishing or redistributing course PDFs",
+    "why": "the material belongs to the lecturers; files stay on the student's own machine"
+   }
+  ],
+  "entities": [
+   {
+    "entity": "Document",
+    "def": "one uploaded course PDF with its course code, title and file fingerprint",
+    "create": "yes",
+    "use": "yes",
+    "end": "yes"
+   },
+   {
+    "entity": "Page",
+    "def": "one page of a document with its page number and extracted text",
+    "create": "yes",
+    "use": "yes",
+    "end": "yes"
+   },
+   {
+    "entity": "Chunk",
+    "def": "a passage of a page with its embedding, the unit that retrieval returns",
+    "create": "yes",
+    "use": "yes",
+    "end": "yes"
+   },
+   {
+    "entity": "Topic",
+    "def": "a SKOS concept of the course, such as normalization, linked to the chunks that discuss it",
+    "create": "yes",
+    "use": "yes",
+    "end": "no"
+   },
+   {
+    "entity": "Answer",
+    "def": "a generated reply to one question with the citations it rests on",
+    "create": "yes",
+    "use": "yes",
+    "end": "no"
+   }
+  ],
+  "projectKind": "PK_Search",
+  "techWhy": "RDFLib stores every document, page and chunk as RDF triples, so a chunk always knows its document, page and course. A SKOS concept scheme holds each course's topics and links them to chunks. SHACL shapes, run with pySHACL, refuse a file whose pages have no text or whose chunks miss a page number, so the assistant never cites a broken source. SPARQL selects the candidate chunks of the chosen course and topic before embedding similarity ranks them, which is the GraphRAG pattern. PROV-O records which chunks, model and question produced each answer, so any answer can be traced back.",
+  "goals": [
+   {
+    "goal": "Students get correct answers that cite the course page they come from",
+    "facing": "Facing_Mission",
+    "area": "A2",
+    "why": "this is the change our classmates asked for"
+   },
+   {
+    "goal": "Every uploaded PDF becomes a valid graph of pages, chunks and topics",
+    "facing": "Facing_Scope",
+    "area": "A1",
+    "why": "an answer can only be as good as the graph behind it"
+   },
+   {
+    "goal": "Students upload, ask and see answer quality from one web page",
+    "facing": "Facing_Scope",
+    "area": "A3",
+    "why": "the prototype needed scripts run by hand for each new file"
+   },
+   {
+    "goal": "No document, question or answer leaves the student's computer",
+    "facing": "Facing_Containment",
+    "area": "A2",
+    "why": "course material belongs to the lecturers and must not go to outside services"
+   }
+  ],
+  "spec": "The system lets a student upload course PDFs from a web page, extracts the text of every page, splits pages into chunks, computes an embedding for each chunk and stores documents, pages, chunks and topics in an RDF graph validated by SHACL shapes. For each question it selects candidate chunks with SPARQL by course and topic, ranks them by embedding similarity, sends the top three to a local LLM through Ollama and returns an answer with the document and page of each cited chunk. It records every answer with PROV-O. When no chunk is similar enough it says that the documents do not cover the question and gives no answer.",
+  "scenarios": [
+   {
+    "kind": "Scen_Nominal",
+    "text": "Given a lecture PDF that explains normalization is uploaded, when the student asks what third normal form is, then the answer cites the document and pages of the three chunks it used"
+   },
+   {
+    "kind": "Scen_Rejection",
+    "text": "Given uploaded PDFs of a databases course, when the student asks about a topic none of them covers, then the assistant says no source was found and gives no answer"
+   },
+   {
+    "kind": "Scen_Rejection",
+    "text": "Given a scanned PDF with no text layer, when the student uploads it, then the file is refused and the message says it contains no text"
+   }
+  ],
+  "useCase": "Course student: upload PDFs, ask a question, open a cited page. Study group lead: upload a course's PDF set, filter by course, read the quality report.",
+  "objectives": [
+   {
+    "objective": "Answers whose cited pages support the answer",
+    "goal": "G1",
+    "mkind": "Meas_Judged",
+    "query": "share of answers on the 50-question set where two team members agree the cited pages support the answer, %",
+    "baseline": "0 (the prototype cites no page)",
+    "target": "85",
+    "dir": "Dir_Increase"
+   },
+   {
+    "objective": "Recall@3 on the evaluation set",
+    "goal": "G1",
+    "query": "share of the 50 questions whose expected page is among the top 3 retrieved chunks, computed by the evaluation script",
+    "mkind": "Meas_Derived",
+    "baseline": "not measurable (the prototype returns only one chunk)",
+    "target": "0.80",
+    "dir": "Dir_Increase"
+   },
+   {
+    "objective": "Test PDFs that pass the shapes",
+    "goal": "G2",
+    "mkind": "Meas_Counted",
+    "query": "share of the 20 test PDFs with a text layer whose graph passes pySHACL, %",
+    "baseline": "0",
+    "target": "100",
+    "dir": "Dir_Increase"
+   },
+   {
+    "objective": "Steps from a new PDF to a cited answer",
+    "goal": "G3",
+    "mkind": "Meas_Counted",
+    "query": "user actions needed to get an answer from a newly added PDF",
+    "baseline": "4 (copy file, run embed.py, restart app, ask)",
+    "target": "2 (upload, ask)",
+    "dir": "Dir_Decrease"
+   },
+   {
+    "objective": "Requests to outside services during a session",
+    "goal": "G4",
+    "mkind": "Meas_Counted",
+    "query": "outgoing network connections other than to localhost logged during a full test run",
+    "baseline": "0",
+    "target": "0",
+    "dir": "Dir_Hold"
+   }
+  ],
+  "activity": "The student opens the page and uploads a PDF. The system extracts its text; if a page has no text the file is refused with a message. Otherwise it splits pages into chunks, computes embeddings, links chunks to topics and validates the graph with SHACL; on a violation the upload is rolled back and reported. The student chooses a course and asks a question. The retriever selects and ranks chunks; if none is similar enough the assistant says no source was found. Otherwise the LLM writes an answer from the top three chunks, citations are attached, the answer is recorded with PROV-O and shown.",
+  "sequence": "The web page sends the question and course to the answer service. The answer service sends a SPARQL query to the graph store and receives the candidate chunks of that course. It asks the embedding model for the question vector, ranks the candidates and keeps the top three. It sends the question and the three chunks to Ollama and receives the draft answer. It writes a PROV-O record to the graph and returns the answer with document titles and page numbers to the web page, which shows each citation as a link to the page.",
+  "initiativeKind": "Kind_EvolutionaryDevelopment",
+  "epics": [
+   {
+    "epic": "Build the course-document knowledge graph",
+    "objective": "O3"
+   },
+   {
+    "epic": "Answer questions with cited sources",
+    "objective": "O1"
+   },
+   {
+    "epic": "One-page workflow and quality report",
+    "objective": "O4"
+   }
+  ],
+  "stories": [
+   {
+    "epic": "E1",
+    "role": "Course student",
+    "want": "to upload a lecture PDF from the web page",
+    "so": "I do not have to run scripts by hand for every new file",
+    "ac": "Given a 40-page lecture PDF When I upload it Then its pages and chunks are added to the graph and the page shows the file as ready",
+    "cat": "Cat_NewCapability",
+    "concern": "Concern_Interaction",
+    "bv": "8",
+    "tc": "6",
+    "rr": "5",
+    "js": "5"
+   },
+   {
+    "epic": "E1",
+    "role": "Study group lead",
+    "want": "to be told when a file cannot be indexed",
+    "so": "I can replace it with a version that has text",
+    "ac": "Given a scanned PDF with no text layer When I upload it Then it is refused and the message says the file contains no text",
+    "cat": "Cat_NewCapability",
+    "concern": "Concern_Data",
+    "bv": "5",
+    "tc": "4",
+    "rr": "6",
+    "js": "2"
+   },
+   {
+    "epic": "E2",
+    "role": "Course student",
+    "want": "an answer that cites the slides it comes from",
+    "so": "I can check it against the course material before the exam",
+    "ac": "Given an uploaded PDF that explains normalization When I ask what third normal form is Then the answer cites the document and page of each chunk it used",
+    "cat": "Cat_NewCapability",
+    "concern": "Concern_Architecture",
+    "bv": "10",
+    "tc": "8",
+    "rr": "7",
+    "js": "8"
+   },
+   {
+    "epic": "E2",
+    "role": "Course student",
+    "want": "the assistant to say when my documents do not cover a question",
+    "so": "I am never given an invented answer",
+    "ac": "Given uploaded PDFs of a databases course When I ask about a topic none of them covers Then the assistant says no source was found and gives no answer",
+    "cat": "Cat_NewCapability",
+    "concern": "Concern_Architecture",
+    "bv": "9",
+    "tc": "6",
+    "rr": "8",
+    "js": "3"
+   },
+   {
+    "epic": "E2",
+    "role": "Study group lead",
+    "want": "to limit answers to one course",
+    "so": "answers do not mix material from different courses",
+    "ac": "Given PDFs from two courses When I choose SEN5016 and ask a question Then every cited chunk comes from a SEN5016 document",
+    "cat": "Cat_NewCapability",
+    "concern": "Concern_Data",
+    "bv": "6",
+    "tc": "4",
+    "rr": "4",
+    "js": "4"
+   },
+   {
+    "epic": "E3",
+    "role": "Study group lead",
+    "want": "a quality report of the assistant",
+    "so": "I can tell my group how far to trust it",
+    "ac": "Given the 50-question evaluation set When I open the report page Then I see Recall@3, citation accuracy and median answer time",
+    "cat": "Cat_NewCapability",
+    "concern": "Concern_Interface_UI",
+    "bv": "6",
+    "tc": "3",
+    "rr": "5",
+    "js": "3"
+   }
+  ],
+  "dod": [
+   {
+    "criterion": "All tests pass in continuous integration",
+    "check": "GitHub Actions run pytest on every push"
+   },
+   {
+    "criterion": "The graph built from the test PDFs conforms to the shapes",
+    "check": "pySHACL report in the pipeline log"
+   },
+   {
+    "criterion": "The story's acceptance criterion is shown working",
+    "check": "a test named after the story or a short recorded demo"
+   }
+  ],
+  "classModel": "Document has a course code, a title, a file fingerprint and many Pages. Page has a page number and text and belongs to one Document. Chunk has text, an embedding and a position and belongs to one Page; a Chunk may discuss several Topics. Topic is a skos:Concept in the course's concept scheme. Question has a text and a chosen course. Answer has a text, a model name and many Citations, and is a prov:Entity generated from one Question. Citation links an Answer to one Chunk.",
+  "tests": [
+   {
+    "story": "S1",
+    "case": "upload a 40-page sample PDF and count pages and chunks in the graph",
+    "data": "one sample lecture PDF"
+   },
+   {
+    "story": "S2",
+    "case": "upload a scanned PDF and expect a refusal naming the missing text",
+    "data": "one image-only PDF"
+   },
+   {
+    "story": "S3",
+    "case": "ask ten questions with known pages and check every answer cites a retrieved chunk",
+    "data": "ten questions from the evaluation set"
+   },
+   {
+    "story": "S4",
+    "case": "ask five off-topic questions and expect the no-source reply",
+    "data": "five questions outside the uploaded PDFs"
+   },
+   {
+    "story": "S5",
+    "case": "upload PDFs of two courses, filter one and check all citations",
+    "data": "two small course PDF sets"
+   },
+   {
+    "story": "S6",
+    "case": "run the evaluation and compare the report figures with the script output",
+    "data": "the 50-question evaluation set"
+   }
+  ],
+  "model_Architecture": "Component diagram: WebPage (Flask) calls IngestService and AnswerService; IngestService uses PyPDF, the embedding model and Validator (pySHACL) and writes to GraphStore (RDFLib); AnswerService queries GraphStore with SPARQL, calls the embedding model and the local LLM through Ollama, and writes PROV-O records; Evaluator runs the question set through AnswerService.",
+  "model_Data": "Design-level class diagram: Document, Page, Chunk, Topic (skos:Concept), Question, Answer (prov:Entity) and Citation as in the class model; DocumentShape requires a course code and at least one Page, PageShape requires non-empty text and a page number, ChunkShape requires a Page and an embedding.",
+  "model_Interaction": "Sequence of an upload: the student drops a PDF on the page; the page sends it to IngestService; IngestService extracts the text, builds pages and chunks, validates them and either stores them and returns ready, or rolls back and returns the reason; the page updates the document's status.",
+  "model_User_interface": "One page in three parts: an upload area listing each document with its course and status (ready or refused with the reason); a question box with a course filter and the answer below it, each citation shown as document title and page number; a report tab with Recall@3, citation accuracy and median answer time.",
+  "milestones": [
+   {
+    "date": "2026-10-31",
+    "deliverable": "Ingestion into the RDF graph with ontology and SHACL shapes",
+    "owner": "Ahmet Celal Koç"
+   },
+   {
+    "deliverable": "Hybrid retrieval and cited answers through Ollama",
+    "owner": "Melisa Zeynep Sarıgüzel",
+    "date": "2026-11-20"
+   },
+   {
+    "deliverable": "Web page and /report quality page with the evaluation set",
+    "owner": "M. Ammar Cashlan",
+    "date": "2026-12-04"
+   },
+   {
+    "deliverable": "Tagged release v1.0.0 with test report",
+    "owner": "M. Ammar Cashlan",
+    "date": "2026-12-06"
+   }
+  ],
+  "risks": [
+   {
+    "risk": "The local LLM is too slow on student laptops",
+    "likelihood": "medium",
+    "impact": "medium",
+    "mitigation": "use a small model, cache embeddings and measure answer time on every release"
+   },
+   {
+    "risk": "The LLM states things the cited chunks do not support",
+    "likelihood": "high",
+    "impact": "high",
+    "mitigation": "answer only from the top three chunks, refuse below a similarity threshold, and judge citation accuracy on the evaluation set"
+   },
+   {
+    "risk": "Extracted PDF text is messy (tables, formulas, slide layouts)",
+    "likelihood": "medium",
+    "impact": "medium",
+    "mitigation": "clean text with regular expressions and test with PDFs from three different courses"
+   },
+   {
+    "risk": "A member has less time near exam weeks",
+    "likelihood": "medium",
+    "impact": "medium",
+    "mitigation": "every module has an owner and a second member who can take it over"
+   }
+  ],
+  "refs": [
+   {
+    "ref": "Sarıgüzel, M. Z. (2025). pdf-ai-query: semantic search over a PDF with Sentence Transformers. GitHub repository, https://github.com/MelisaZS/pdf-ai-query (prototype this project evolves from)."
+   },
+   {
+    "ref": "Sweigart, A. (2025). Automate the Boring Stuff with Python, 3rd ed. No Starch Press."
+   },
+   {
+    "ref": "Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. Advances in Neural Information Processing Systems 33 (NeurIPS 2020)."
+   },
+   {
+    "ref": "Reimers, N. & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. Proceedings of EMNLP-IJCNLP 2019."
+   },
+   {
+    "ref": "W3C (2014). RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation."
+   },
+   {
+    "ref": "W3C (2017). Shapes Constraint Language (SHACL). W3C Recommendation."
+   },
+   {
+    "ref": "W3C (2013). PROV-O: The PROV Ontology. W3C Recommendation."
+   }
+  ],
+  "libraries": "Python libraries: PyPDF for text extraction, sentence-transformers for embeddings, RDFLib and pySHACL for the graph and its validation, Flask for the web page, the ollama client for the local model, and pytest for tests. Course topics applied: files and paths (pathlib) for the document folder, regular expressions to clean extracted text and read course codes from file names, reading PDF documents, web pages with Flask, multithreading to index several PDFs at once, and openpyxl to export the evaluation results.",
+  "repoCheck": {
+   "ok": true,
+   "result": "found",
+   "at": "2026-12-10T19:11:58.248Z",
+   "full_name": "swammar7/CourseGraph",
+   "html_url": "https://github.com/swammar7/CourseGraph",
+   "private": false,
+   "created_at": "2026-10-17T17:35:54Z",
+   "pushed_at": "2026-12-09T21:23:36Z",
+   "default_branch": "main",
+   "id": 1423582103
+  },
+  "importedFrom": {
+   "source": "CourseGraph_submission_draft.json",
+   "tool": "project_submission",
+   "version": "2.2.0",
+   "saved": "2026-12-10T18:53:24.848Z",
+   "stage": "final",
+   "at": "2026-12-10T18:56:59.764Z"
+  },
+  "storyDelivery": [
+   {
+    "story": "S1",
+    "status": "delivered",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/3",
+    "note": "The web form and /api/upload ingest a PDF into the RDF graph (pages, chunks, embeddings) and list it as ready; ingestion by Ahmet (93912a0), web page by Ammar."
+   },
+   {
+    "story": "S2",
+    "status": "delivered",
+    "evidence": "https://github.com/swammar7/CourseGraph/commit/93912a0",
+    "note": "A PDF without a text layer is refused with the message that it has no readable text, and nothing is written to the graph (test_scanned_pdf_does_not_write_data)."
+   },
+   {
+    "story": "S3",
+    "status": "delivered",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/4",
+    "note": "Top-3 hybrid retrieval and a local qwen2.5:3b answer with [n] citations; each citation shows file and page and opens the PDF at that page."
+   },
+   {
+    "story": "S4",
+    "status": "delivered",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/4",
+    "note": "Below the 0.35 similarity threshold, or when the model replies NO_ANSWER, the assistant says no source was found; 5 of 5 out-of-scope questions were rejected in the evaluation."
+   },
+   {
+    "story": "S5",
+    "status": "delivered",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/4",
+    "note": "The SPARQL filter returns only the chunks of the chosen course (test_to_limit_answers_to_one_course); a question without a course is not answered."
+   },
+   {
+    "story": "S6",
+    "status": "delivered",
+    "evidence": "https://github.com/swammar7/CourseGraph/pull/5",
+    "note": "/report reads eval/results.json written by scripts/evaluate.py and shows Recall@3, citation accuracy, median answer time and the missed questions."
+   }
+  ],
+  "objectiveResults": [
+   {
+    "objective": "O1",
+    "achieved": "82.9 % (34 of 41 generated answers). Every answer of the 50-question run was checked against the text of the pages it cites, with the reason recorded per answer; one review per answer instead of the two reviewers planned. Target 85 % not reached.",
+    "evidence": "https://github.com/swammar7/CourseGraph/blob/main/eval/citation_judgments.csv"
+   },
+   {
+    "objective": "O2",
+    "achieved": "0.756 (34 of 45 answerable questions), computed by scripts/evaluate.py with all-MiniLM-L6-v2, top-3 and threshold 0.35 on 4 Dec 2026. Target 0.80 not reached; 4 of the 11 misses are answerable questions rejected by the threshold.",
+    "evidence": "https://github.com/swammar7/CourseGraph/blob/main/eval/results.json"
+   },
+   {
+    "objective": "O3",
+    "achieved": "100 % of the PDFs tested: the 3 course PDFs of the evaluation (121 pages) passed pySHACL on upload, and the test fixtures pass; invalid graphs are rejected in test_shacl_rejections.py. The planned set of 20 test PDFs was not assembled, so the measurement covers 3 PDFs.",
+    "evidence": "https://github.com/swammar7/CourseGraph/blob/main/docs/test-report.md"
+   },
+   {
+    "objective": "O4",
+    "achieved": "2 actions: upload the PDF, then ask the question; the citation card opens the cited page. Checked by the web-flow test that uploads a PDF and asks a question.",
+    "evidence": "https://github.com/swammar7/CourseGraph/blob/main/tests/test_app_e2.py"
+   },
+   {
+    "objective": "O5",
+    "achieved": "0. The answer service accepts only a localhost Ollama address (enforced in code and tested), and the 50-question run used only the local Ollama server and the local embedding model. Network traffic was not captured with a separate tool.",
+    "evidence": "https://github.com/swammar7/CourseGraph/blob/main/coursegraph/answer_service.py"
+   }
+  ],
+  "testsRun": "73",
+  "testsPassed": "73",
+  "testReport": "https://github.com/swammar7/CourseGraph/blob/main/docs/test-report.md",
+  "release": "https://github.com/swammar7/CourseGraph/releases/tag/v1.0.0",
+  "lessons": "What worked: splitting the work into PDF ingestion (E1), retrieval and answers (E2) and the web interface, with a written data contract between them (docs/E1_INTEGRATION.md), let each part be built and tested on its own. Tests named after the stories, with fake embedding and language models, kept the suite fast and independent of Ollama. Measuring with a fixed 50-question set showed problems we would not have found by trying the app: the 0.35 similarity threshold rejected four answerable questions, slides that are mostly formulas retrieve worse, and the small model sometimes adds numbers that are not on the slides. What we would do differently: build the evaluation set early and run it after every change instead of near the end, tune the threshold on it, keep commits and the work log going every week instead of in bursts, and set up continuous integration in the first week.",
+  "githubAccounts": {
+   "2200002676": "swammar7",
+   "2200005171": "ACelal852",
+   "2300008095": "MelisaZS"
+  },
+  "githubEvidence": {
+   "at": "2026-12-10T19:11:57.734Z",
+   "repo": "https://github.com/swammar7/CourseGraph",
+   "findings": [],
+   "members": [
+    {
+     "name": "Melisa Zeynep Sarıgüzel",
+     "account": "MelisaZS",
+     "commits": 43,
+     "logs": 10
+    },
+    {
+     "name": "Ahmet Celal Koç",
+     "account": "ACelal852",
+     "commits": 3,
+     "logs": 6
+    },
+    {
+     "name": "M. Ammar Cashlan",
+     "account": "swammar7",
+     "commits": 6,
+     "logs": 7
+    }
+   ],
+   "links": [
+    {
+     "where": "Work log entry 8 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/219a77a",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 9 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/954c26e",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 10 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/2c5d037",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 11 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/pull/4",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 12 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/1880f9c",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 13 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/pull/5",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 14 (Melisa Zeynep Sarıgüzel)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/f595bfa",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 15 (Ahmet Celal Koç)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/93912a0",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 16 (Ahmet Celal Koç)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/93912a0",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 17 (Ahmet Celal Koç)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/2b586e5",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 18 (Ahmet Celal Koç)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/2b586e5",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 19 (M. Ammar Cashlan)",
+     "url": "https://github.com/swammar7/CourseGraph/pull/1",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 20 (M. Ammar Cashlan)",
+     "url": "https://github.com/swammar7/CourseGraph/pull/3",
+     "state": "in repository"
+    },
+    {
+     "where": "Work log entry 21 (M. Ammar Cashlan)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/cd4f48c",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 22 (M. Ammar Cashlan)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/cd4f48c",
+     "state": "found"
+    },
+    {
+     "where": "Work log entry 23 (M. Ammar Cashlan)",
+     "url": "https://github.com/swammar7/CourseGraph/commit/60f3286",
+     "state": "found"
+    },
+    {
+     "where": "Delivery of story S1",
+     "url": "https://github.com/swammar7/CourseGraph/pull/3",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S2",
+     "url": "https://github.com/swammar7/CourseGraph/commit/93912a0",
+     "state": "found"
+    },
+    {
+     "where": "Delivery of story S3",
+     "url": "https://github.com/swammar7/CourseGraph/pull/4",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S4",
+     "url": "https://github.com/swammar7/CourseGraph/pull/4",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S5",
+     "url": "https://github.com/swammar7/CourseGraph/pull/4",
+     "state": "in repository"
+    },
+    {
+     "where": "Delivery of story S6",
+     "url": "https://github.com/swammar7/CourseGraph/pull/5",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O1",
+     "url": "https://github.com/swammar7/CourseGraph/blob/main/eval/citation_judgments.csv",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O2",
+     "url": "https://github.com/swammar7/CourseGraph/blob/main/eval/results.json",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O3",
+     "url": "https://github.com/swammar7/CourseGraph/blob/main/docs/test-report.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O4",
+     "url": "https://github.com/swammar7/CourseGraph/blob/main/tests/test_app_e2.py",
+     "state": "in repository"
+    },
+    {
+     "where": "Result of objective O5",
+     "url": "https://github.com/swammar7/CourseGraph/blob/main/coursegraph/answer_service.py",
+     "state": "in repository"
+    },
+    {
+     "where": "Test report",
+     "url": "https://github.com/swammar7/CourseGraph/blob/main/docs/test-report.md",
+     "state": "in repository"
+    },
+    {
+     "where": "Release",
+     "url": "https://github.com/swammar7/CourseGraph/releases/tag/v1.0.0",
+     "state": "in repository"
+    }
+   ],
+   "release": {
+    "tag": "v1.0.0",
+    "found": true,
+    "kind": "tag"
+   },
+   "ok": true,
+   "defaultBranch": "main",
+   "pushedAt": "2026-12-09T21:23:36Z",
+   "commits": 52,
+   "evidenceKeys": {
+    "releaseTagged": "Release=https://github.com/swammar7/CourseGraph/releases/tag/v1.0.0",
+    "testsReported": "Test report=https://github.com/swammar7/CourseGraph/blob/main/docs/test-report.md",
+    "storiesDelivered": "Delivery of story S1=https://github.com/swammar7/CourseGraph/pull/3|Delivery of story S2=https://github.com/swammar7/CourseGraph/commit/93912a0|Delivery of story S3=https://github.com/swammar7/CourseGraph/pull/4|Delivery of story S4=https://github.com/swammar7/CourseGraph/pull/4|Delivery of story S5=https://github.com/swammar7/CourseGraph/pull/4|Delivery of story S6=https://github.com/swammar7/CourseGraph/pull/5",
+    "objectivesAchieved": "Result of objective O1=https://github.com/swammar7/CourseGraph/blob/main/eval/citation_judgments.csv|Result of objective O2=https://github.com/swammar7/CourseGraph/blob/main/eval/results.json|Result of objective O3=https://github.com/swammar7/CourseGraph/blob/main/docs/test-report.md|Result of objective O4=https://github.com/swammar7/CourseGraph/blob/main/tests/test_app_e2.py|Result of objective O5=https://github.com/swammar7/CourseGraph/blob/main/coursegraph/answer_service.py"
+   }
+  },
+  "submittedWith": "project_submission 2.2.0",
+  "validations": [
+   {
+    "group": "Güray Tahan",
+    "date": "2026-12-08",
+    "findings": "Güray asked three COM7093 questions on opportunity cost; all answers were correct, each Open page link opened the cited slide, and response time was acceptable."
+   },
+   {
+    "group": "Hasan Mert Yıldırım",
+    "date": "2026-12-09",
+    "findings": "Hasan asked two COM7093 questions on the benefit/cost ratio; both answers were correct, the Open page links opened the cited slides, and response time was acceptable."
+   }
+  ]
+ }
+}
